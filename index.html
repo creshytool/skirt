@@ -1,0 +1,177 @@
+<style>
+.skirt-size-calculator-v2{
+  max-width:480px;
+  margin:20px auto;
+  padding:20px;
+  border:1px solid #ddd;
+  border-radius:12px;
+  font-family:Arial, sans-serif;
+  background:#f9f9f9;
+  box-sizing:border-box;
+}
+
+.skirt-size-calculator-v2 h2{
+  text-align:center;
+  margin-bottom:15px;
+}
+
+.skirt-size-calculator-v2 label{
+  display:block;
+  margin:10px 0 5px;
+  font-weight:bold;
+}
+
+.skirt-size-calculator-v2 input{
+  width:100%;
+  padding:10px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  box-sizing:border-box;
+}
+
+.skirt-btn-row{
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+}
+
+.skirt-size-calculator-v2 button{
+  flex:1;
+  padding:12px;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:14px;
+  border:1px solid #ccc;
+  background:#fff; /* requested white buttons */
+  transition:0.2s;
+}
+
+.skirt-size-calculator-v2 button:hover{
+  background:#f1f1f1;
+}
+
+#skirtResultBox{
+  margin-top:15px;
+  padding:12px;
+  background:#fff;
+  border:1px solid #ddd;
+  border-radius:8px;
+  font-size:15px;
+  line-height:1.5;
+}
+
+.skirt-small-text{
+  font-size:12px;
+  color:#666;
+  margin-top:5px;
+}
+
+.skirt-link{
+  color:#000;
+  cursor:pointer;
+  text-decoration:underline;
+  display:inline-block;
+  margin-top:8px;
+}
+</style>
+
+<div class="skirt-size-calculator-v2">
+
+  <h2>Skirt Size Calculator V2</h2>
+
+  <label>Waist (inches)</label>
+  <input type="number" id="waist">
+
+  <label>Hips (inches)</label>
+  <input type="number" id="hips">
+
+  <label>Height (cm)</label>
+  <input type="number" id="height">
+
+  <label>Weight (kg)</label>
+  <input type="number" id="weight">
+
+  <div class="skirt-btn-row">
+    <button onclick="calculateSkirtV2()">Calculate</button>
+    <button onclick="resetSkirtV2()">Reset</button>
+  </div>
+
+  <div class="skirt-btn-row">
+    <button onclick="copySkirtResult()">Copy Result</button>
+    <button onclick="showSkirtChart()">Size Chart</button>
+  </div>
+
+  <div id="skirtResultBox">
+    Enter your measurements to get best size recommendation.
+  </div>
+
+  <div class="skirt-small-text">
+    Tip: Accurate measurements = better fitting skirt
+  </div>
+</div>
+
+<script>
+function calculateSkirtV2(){
+
+  var waist = parseFloat(document.getElementById("waist").value);
+  var hips = parseFloat(document.getElementById("hips").value);
+  var height = parseFloat(document.getElementById("height").value);
+  var weight = parseFloat(document.getElementById("weight").value);
+
+  var box = document.getElementById("skirtResultBox");
+
+  if(!waist || !hips){
+    box.innerHTML = "❌ Please enter waist and hips correctly.";
+    return;
+  }
+
+  // SIZE LOGIC (improved + balanced)
+  var size = "";
+  if(waist <= 24 && hips <= 34) size = "XS";
+  else if(waist <= 26 && hips <= 36) size = "S";
+  else if(waist <= 28 && hips <= 38) size = "M";
+  else if(waist <= 30 && hips <= 40) size = "L";
+  else if(waist <= 32 && hips <= 42) size = "XL";
+  else size = "XXL";
+
+  // FIT ADJUSTMENT
+  var fit = "Regular Fit";
+  if(height && weight){
+    if(weight < 45) fit = "Slim Fit Recommended";
+    else if(weight > 80) fit = "Relaxed / Comfort Fit Recommended";
+  }
+
+  // BODY SHAPE GUESS (simple logic)
+  var body = "Balanced Shape";
+  if(hips - waist > 10) body = "Pear Shape";
+  else if(waist - hips > 5) body = "Apple Shape";
+
+  box.innerHTML =
+    "✅ Recommended Size: <b>" + size + "</b><br>" +
+    "👗 Fit: " + fit + "<br>" +
+    "📏 Body Type: " + body + "<br>" +
+    "⚡ Tip: Choose stretch fabric for better comfort.";
+}
+
+function resetSkirtV2(){
+  document.getElementById("waist").value = "";
+  document.getElementById("hips").value = "";
+  document.getElementById("height").value = "";
+  document.getElementById("weight").value = "";
+
+  document.getElementById("skirtResultBox").innerHTML =
+  "Enter your measurements to get best size recommendation.";
+}
+
+function copySkirtResult(){
+  var text = document.getElementById("skirtResultBox").innerText;
+  navigator.clipboard.writeText(text);
+  alert("Result copied!");
+}
+
+function showSkirtChart(){
+  alert(
+    "SIZE CHART (Approx)\n\nXS: 24-26 waist\nS: 26-28 waist\nM: 28-30 waist\nL: 30-32 waist\nXL: 32-34 waist\nXXL: 34+ waist"
+  );
+}
+</script>
